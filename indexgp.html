@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIRIPRASANTH</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Add this block for testing page stability */
+    body * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html,body{
+      overflow-x: hidden !important;
+      height: 100%;
+      font-family: 'Algerian', serif, sans-serif;
+      background-color: #f0f0f0;
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+  
+
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    :root {
+        --primary-color: #6c63ff;
+        --secondary-color: #ff6584;
+        --dark-color: #2d3748;
+        --light-color: #f7fafc;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        height: 100%;
+        font-family: 'Algerian', serif, sans-serif;
+        background-color: #f0f0f0;
+        scroll-behavior: smooth;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        font-family: 'Algerian', serif;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    section {
+        scroll-margin-top: 80px; /* Added for consistent spacing with fixed nav */
+    }
+    
+    /* Animation Classes */
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+    }
+    
+    .animate-on-scroll.animated {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .hover-grow {
+        transition: transform 0.3s ease;
+    }
+    
+    .hover-grow:hover {
+        transform: scale(1.05);
+    }
+    
+    .hover-float {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-float:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .wiggle {
+        animation: wiggle 2s ease-in-out infinite;
+    }
+    
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+    }
+    
+    .glow {
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes glow {
+        from { box-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+        to { box-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    }
+
+    .Experience-bottom,
+    .Projects-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .Experience-item {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        width: 320px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .Experience-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .Experience-item .icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 15px;
+        overflow: hidden;
+        border-radius: 50%;
+    }
+
+    .Experience-item .icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .Experience-item .text-box h2 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .Experience-item .text-box p {
+        font-size: 1rem; 
+        color: #666;
+    }
+
+    .contact-icon-box p {
+        font-size: 14px;
+        margin-top: 5px;
+        font-family: 'Algerian', sans-serif;
+    }
+    
+    .contact-icon-box img {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+    
+    .contact-icon-box {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    /* Hero Section */
+    .cta {
+        display: inline-block;
+        padding: 0.9rem 1.5rem;
+        background-color: transparent;
+        border: 2px solid rgb(237, 8, 8);
+        color: #fff;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03rem;
+        margin-top: 1.2rem;
+        transition: 0.3s ease;
+        transition-property: background-color, color;
+    }
+
+    .cta:hover {
+        color: white;
+        background-color: rgb(25, 21, 21);
+    }
+
+    #one {
+        background-image: url('ai ml2.avif');
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        position: relative;
+    }
+
+    #one::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 0;
+    }
+
+    .container {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        padding-top: 100px;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .container h1 {
+        color: white;
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+        font-size: 3rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .container h1:nth-of-type(2) {
+        font-size: 4rem;
+        color: #ffcc00;
+    }
+
+    .container h1:nth-of-type(3) {
+        font-size: 2rem;
+        color: white;
+    }
+
+    /* Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        height: 68px;
+    }
+
+    nav.scrolled {
+        background-color: rgba(24, 13, 13, 0.9);
+        box-shadow: 0 2px 10px rgba(254, 248, 248, 0.99);
+    }
+
+    .nav-link {
+        position: relative;
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #ffcc00;
+        transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after { /* Added active state */
+        width: 100%;
+    }
+
+    .nav-link.active { /* Style for active link */
+        color: #ffcc00 !important; /* Highlight color */
+    }
+
+    /* Mobile Menu Styles */
+    #mobile-menu {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      padding: 20px 0;
+      display: none;
+    }
+
+    #mobile-menu.show {
+      display: block;
+      position: absolute;
+      top: 68px; 
+    }
+
+    #menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      z-index: 1001;
+    }
+
+    /* Experience Section */
+    #Experience {
+        background-image: url('bg-experience.png');
+        background-color: rgba(41, 27, 105, 0.4);
+        background-size: cover;
+        background-position: center;
+        padding: 100px 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    #Experience::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: rgba(41, 27, 105, 0.4);
+        z-index: -1;
+    }
+
+    .Experience.container {
+        flex-direction: column;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .Experience-title {
+        font-size: 4rem;
+        font-weight: 300;
+        color: black;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.2rem;
+    }
+
+    .Experience-title span {
+        color: rgb(255, 77, 0);
+    }
+
+    .experience-top p {
+        color: #444;
+        font-size: 1.4rem;
+        line-height: 1.6;
+        margin-bottom: 50px;
+    }
+
+    /* Projects Section */
+    #Projects {
+        background-image: url('bg-project.png');
+        background-size: cover;
+        background-position: center;
+        padding: 100px 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    #Projects::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: -1;
+    }
+
+    .Projects-header {
+        text-align: center;
+        margin-bottom: 40px;
+        justify-content: start;
+    }
+
+    /* About Section */
+    #About {
+        background-color: hsl(292, 67%, 25%);
+        padding: 80px 20px;
+        color: white;
+    }
+
+    #About .col-right h1,
+    #About .col-right h2,
+    #About .col-right p {
+        color: white;
+    }
+
+    #About .About {
+        flex-direction: column-reverse;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    #About .col-left {
+        width: 250px;
+        height: 360px;
+    }
+
+    #About .col-right {
+        width: 100%;
+    }
+
+    #About .col-right h1 span {
+        color: #ff5500;
+    }
+
+    #About .col-right h2 {
+        font-size: 1.8rem;
+        font-weight: 500;
+        letter-spacing: .3rem;
+        margin-bottom: 10px;
+    }
+
+    #About .col-right p {
+        color: #f2eded;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    #About .col-right .cta {
+        color: red;
+        margin-bottom: 50px;
+        padding: 10px 20px;
+        font-size: 2rem;
+    }
+
+    #About .col-left .About-img {
+        height: 100%;
+        width: 100%;
+        position: relative;
+        border: 5px solid black;
+    }
+
+    #About .col-left .About-img::after {
+        content: '';
+        position: absolute;
+        left: -33px;
+        top: 19px;
+        height: 98%;
+        width: 98%;
+        border: 7px solid red;
+        z-index: -1;
+    }
+
+    /* Contact Section */
+    .contact-section {
+        background: #1b1047;
+        padding: 100px 20px;
+        color: white;
+    }
+
+    .contact-info h1,
+    .contact-info h1 span,
+    .contact-info p,
+    .contact-icon-box p {
+        color: white;
+    }
+
+    .contact-form {
+        background: #2d1c5a;
+        border: 2px solid white;
+        box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        background-color: #fff;
+        color: #000;
+    }
+
+    .contact-form button {
+        background-color: #fff;
+        color: #1b1047;
+    }
+
+    .contact-form button:hover {
+        background-color: #df1212;
+    }
+
+    /* Footer */
+    #footer {
+       width: 100%;
+        position: relative;
+        margin: 0 auto;
+        background-color: #04353f;
+        color: #fff;
+        padding: 60px 20px 0 20px;
+        box-sizing: border-box;
+        font-family: 'Algerian', sans-serif !important;
+        z-index: 10;
+        border-radius: 0 !important;
+        margin: 0 auto;
+        left: 0;
+        right: 0;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .footer-left, .footer-center, .footer-right {
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .footer-logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #fff;
+    }
+
+    .footer-left p {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #ccc;
+        margin-bottom: 20px;
+    }
+
+    .footer-socials {
+        display: flex;
+        gap: 15px;
+    }
+
+    .footer-socials a img {
+        width: 28px;
+        height: 28px;
+        transition: transform 0.3s ease;
+    }
+
+    .footer-socials a img:hover {
+        transform: scale(1.2);
+    }
+
+    .footer-center h3,
+    .footer-right h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #fff;
+    }
+
+    .footer-center ul,
+    .footer-right ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-center ul li,
+    .footer-right ul li {
+        margin-bottom: 8px;
+    }
+
+    .footer-center ul li a,
+    .footer-right ul li a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-center ul li a:hover,
+    .footer-right ul li a:hover {
+        color: #fff;
+    }
+
+    .footer-bottom {
+      background-color: #ffb23f;
+      text-align: center;
+      padding: 12px 10px;
+      margin-top: 40px;
+      font-size: 0.95rem;
+      color: #000000;
+      border-radius: 0 !important;
+      box-sizing: border-box;
+      width: 100vw;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(45deg, #ff8a00, #e52e71);
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .container {
+            padding-left: 1rem;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .container h1 {
+            font-size: 2rem !important;
+        }
+
+        .container h1:nth-of-type(2) {
+            font-size: 2.5rem !important;
+        }
+
+        .container h1:nth-of-type(3) {
+            font-size: 1.5rem !important;
+        }
+
+        .Experience-bottom,
+        .Projects-bottom {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .Experience-item,
+        #Projects .Experience-item {
+          max-width: 100%;
+            width: 100%;
+            height: auto;
+        }
+
+        .col-left,
+        .col-right,
+        .About.container {
+            flex-direction: column !important;
+            align-items: center;
+            text-align: center;
+        }
+
+        .col-left {
+            margin-bottom: 20px;
+        }
+
+        .contact-container {
+            flex-direction: column;
+        }
+
+        .footer-container {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-left,
+        .footer-center,
+        .footer-right {
+            min-width: 100%;
+            margin-bottom: 30px;
+        }
+
+        /* Mobile-specific nav styles */
+        nav {
+            background-color: rgba(10, 10, 10, 0.95) !important;
+        }
+        
+        .nav-link {
+            color: white !important;
+            padding: 10px 20px;
+            display: block;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+      .Experience-item,
+      #Projects .Experience-item {
+        width: 100% !important;
+        height: auto !important;
+      }
+    }
+
+    /* --- Force Footer Full Width at Bottom --- */
+    #footer {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      background-color: #04353f;
+      color: #fff;
+      padding: 60px 20px 0 20px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      font-family: 'Garamond', serif;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+
+    .footer-bottom {
+      background-color: #ffb23f;
+      text-align: center;
+      padding: 12px 10px;
+      margin-top: 40px;
+      font-size: 0.95rem;
+      color: #000000;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 480px) {
+        body {
+            font-size: 0.95rem;
+        }
+
+        h1, h2 {
+            font-size: 1.3rem !important;
+        }
+    }
+
+    /* Animation Keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes zoomIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes bounceIn {
+        from, 20%, 40%, 60%, 80%, to {
+            animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+        0% {
+            opacity: 0;
+            transform: scale3d(.3, .3, .3);
+        }
+        20% {
+            transform: scale3d(1.1, 1.1, 1.1);
+        }
+        40% {
+            transform: scale3d(.9, .9, .9);
+        }
+        60% {
+            opacity: 1;
+            transform: scale3d(1.03, 1.03, 1.03);
+        }
+        80% {
+            transform: scale3d(.97, .97, .97);
+        }
+        to {
+            opacity: 1;
+            transform: scale3d(1, 1, 1);
+        }
+    }
+
+    /* Hero Section Animation */
+    .hero-title {
+        animation: fadeInDown 1s ease-out both;
+    }
+    
+    .hero-subtitle {
+        animation: fadeInUp 1s ease-out 0.3s both;
+    }
+    
+    .hero-cta {
+        animation: fadeIn 1s ease-out 0.6s both;
+    }
+    
+    /* Section Header Animation */
+    .section-header {
+        animation: fadeIn 0.8s ease-out both;
+    }
+    
+    /* Button Animation */
+    .btn-animate {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-animate:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+    }
+    
+    .btn-animate:focus:after {
+        animation: ripple 1s ease-out;
+    }
+    
+    @keyframes ripple {
+        0% {
+            transform: scale(0, 0);
+            opacity: 1;
+        }
+        20% {
+            transform: scale(25, 25);
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            transform: scale(40, 40);
+        }
+    }
+    
+    /* Floating Animation */
+    .floating {
+        animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    /* Gradient Border Animation */
+    .gradient-border {
+        position: relative;
+        border-radius: 12px;
+    }
+    
+    .gradient-border::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        z-index: -1;
+        background: linear-gradient(45deg, #ff00cc, #3333ff);
+        background-size: 200% 200%;
+        border-radius: 14px;
+        animation: gradient 3s ease infinite;
+    }
+    
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    #Experience, #Projects {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="one" style="margin-bottom: 0;">
+    <nav class="bg-gray-900 text-white p-4 flex items-center justify-between fixed w-full z-50">
+      <div class="text-2xl font-bold animate__animated animate__fadeInLeft">MY PROFILE</div>
+
+      <button id="menu-toggle" class="md:hidden focus:outline-none animate__animated animate__fadeInRight">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <div class="hidden md:flex space-x-6 text-lg animate__animated animate__fadeInRight">
+        <a href="#one" class="nav-link hover:text-gray-300 transition-colors duration-300">Homepage</a>
+        <a href="#About" class="nav-link hover:text-gray-300 transition-colors duration-300">About</a>
+        <a href="#Experience" class="nav-link hover:text-gray-300 transition-colors duration-300">Experience</a>
+        <a href="#Projects" class="nav-link hover:text-gray-300 transition-colors duration-300">Projects</a>
+        <a href="#Contact" class="nav-link hover:text-gray-300 transition-colors duration-300">Contact</a>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden" md:"hidden">
+      <div class="flex flex-col space-y-4">
+        <a href="#one" class="nav-link">Homepage</a>
+        <a href="#About" class="nav-link">About</a>
+        <a href="#Experience" class="nav-link">Experience</a>
+        <a href="#Projects" class="nav-link">Projects</a>
+        <a href="#Contact" class="nav-link">Contact</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div>
+        <h1 class="hero-title animate__animated animate__fadeInDown animate__delay-1s">Hello, This is</h1>
+        <h1 class="hero-title animate__animated animate__fadeInDown animate__delay-1s">GIRIPRASANTH S</h1>
+        <h1 class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">AI In Machine Learning</h1>
+        <div class="flex mt-8">
+          <a href="#Contact" class="cta hero-cta animate__animated animate__fadeIn animate__delay-2s btn-animate hover-grow">Hire Me</a>
+          <a href="Giriprasanth S--Resume.pdf" class="cta hero-cta animate__animated animate__fadeIn animate__delay-2s btn-animate hover-grow ml-4" download>Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="pt-0">
+  
+    <section id="Experience" class="py-12 md:py-24 bg-purple-400 text-center w-full overflow-hidden">
+
+      <div class="Experience container mx-auto px-4">
+        <div class="experience-top text-center mb-12">
+          <h1 class="Experience-title text-4xl font-bold mb-4 animate-on-scroll"><span class="gradient-text">Experience</span></h1>
+          <p class="text-lg text-gray-700 max-w-3xl mx-auto animate-on-scroll">Hands-on experience with Python, Pandas, NumPy, and Scikit-learn. Performed data cleaning, visualization, and built ML models for real-world problems. Analyzed datasets using SQL and created insightful reports using Matplotlib and Seaborn.</p>
+        </div>
+        <div class="Experience-bottom">
+          <div class="Experience-item animate-on-scroll hover-float">
+            <div class="icon">
+              <img src="ai.jpg" alt="Machine Learning" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Machine Learning</h2>
+              <p class="text-gray-600">Built ML models using Scikit-learn for classification, regression, and clustering tasks. Worked on real-world datasets involving data preprocessing, model training, and evaluation. Familiar with algorithms like Linear Regression, Decision Tree, KNN.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.2s;">
+            <div class="icon">
+              <img src="download.jpeg" alt="Data Science" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Data Science</h2>
+              <p class="text-gray-600">Gained hands-on experience in data cleaning, analysis, and visualization using Python libraries like Pandas, NumPy, Matplotlib, and Seaborn. Built and evaluated ML models for classification and prediction.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.4s;">
+            <div class="icon">
+              <img src="data analysis.jpg" alt="Data Analysis" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Data Analysis</h2>
+              <p class="text-gray-600">Experienced in analyzing and interpreting complex datasets using Python and Excel. Performed data cleaning, preprocessing, and visualization to uncover insights and trends using Pandas, NumPy, and Matplotlib.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="Projects" class="py-0">
+      <div class="Project container mx-auto px-4">
+        <div class="projects-top text-center mb-12">
+          <h1 class="Experience-title text-4xl font-bold mb-8 animate-on-scroll"><span class="gradient-text">PROJECTS</span></h1>
+        </div>
+
+        <div class="Projects-bottom">
+          <div class="Experience-item animate-on-scroll hover-float">
+            <div class="icon">
+              <img src="crop.jpeg" alt="Crop Detection" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Crop & Weed Detection</h2>
+              <p class="text-gray-600">Developed a Crop and Weed Detection system using YOLOv10b (89.5%) and CNN (97.11%). Compared effectiveness of both models with advanced image processing and deep learning.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.2s;">
+            <div class="icon">
+              <img src="download 4.jpg" alt="Smart Restaurant" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Smart Restaurant ML</h2>
+              <p class="text-gray-600">Designed ML models for restaurant rating prediction, cuisine classification & personalized recommendations using Python, Pandas, and Scikit-learn on real-world data.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.4s;">
+            <div class="icon">
+              <img src="download 3.jpg" alt="Restaurant Data" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Restaurant Analysis</h2>
+              <p class="text-gray-600">Cleaned, analyzed and modeled restaurant data. Built regression models to predict ratings and extracted trends in cuisine & delivery to provide business insights.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="About" class="py-16 bg-gradient-to-r from-purple-800 to-indigo-900 text-white">
+      <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+        <div class="col-left md:w-1/3 mb-8 md:mb-0 animate-on-scroll">
+          <div class="About-img relative">
+            <img src="giri.png" alt="giri" class="rounded-lg shadow-2xl border-4 border-white hover-grow" />
+            <div class="absolute -inset-4 border-2 border-yellow-400 rounded-lg z-0 animate-pulse"></div>
+          </div>
+        </div>
+        <div class="col-right md:w-2/3 md:pl-12 animate-on-scroll" style="animation-delay: 0.2s;">
+          <h1 class="section-title text-4xl font-bold mb-6"><span class="border-b-4 border-yellow-400 pb-2">About me</span></h1>
+          <h2 class="text-2xl font-semibold mb-4">AI In Machine Learning</h2>
+          <p class="text-lg leading-relaxed">Passionate and detail-oriented AI Developer and Data Science enthusiast, currently pursuing a Bachelor of Engineering in Computer Science and Engineering. I have explored the intersection of code, data, and intelligence through hands-on experience in machine learning, image processing, and data analytics. Proficient in Python, Java, and C, with a strong foundation in algorithm development and software engineering principles. I bring practical experience from internships and self-driven projects, along with excellent problem-solving skills and a strong ability to work effectively in team environments.</p>
+        </div>
+      </div>
+    </section>
+
+   
+
+  </main>
+
+  <footer id="footer" class="bg-gray-800 text-white pt-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between gap-8 mb-8">
+        <div class="footer-left md:w-1/3">
+          <h2 class="footer-logo text-2xl font-bold mb-4">GIRIPRASANTH</h2>
+          <p class="mb-4">Empowering through intelligent data-driven solutions in AI and Machine Learning.</p>
+          <div class="footer-socials flex gap-4">
+            <a href="https://www.facebook.com/" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="facebook.png" alt="Facebook" class="w-8 h-8"></a>
+            <a href="https://www.linkedin.com/in/giriprasanthS/" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="linkedin.png" alt="LinkedIn" class="w-8 h-8"></a>
+            <a href="" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="instagram-logo.png" alt="Instagram" class="w-8 h-8"></a>
+            <a href="https://github.com/Giriprasanth08" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="github-logo.png" alt="GitHub" class="w-8 h-8"></a>
+          </div>
+        </div>
+
+        <div class="footer-center md:w-1/3">
+          <h3 class="text-xl font-bold mb-4">Site Map</h3>
+          <ul>
+            <li class="mb-2"><a href="#one" class="hover:text-yellow-400 transition-colors duration-300">Homepage</a></li>
+            <li class="mb-2"><a href="#About" class="hover:text-yellow-400 transition-colors duration-300">About</a></li>
+            <li class="mb-2"><a href="#Projects" class="hover:text-yellow-400 transition-colors duration-300">Projects</a></li>
+            <li class="mb-2"><a href="#Contact" class="hover:text-yellow-400 transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-right md:w-1/3">
+          <h3 class="text-xl font-bold mb-4">Legal</h3>
+          <ul>
+            <li class="mb-2"><a href="#" class="hover:text-yellow-400 transition-colors duration-300">Privacy Policy</a></li>
+            <li class="mb-2"><a href="#" class="hover:text-yellow-400 transition-colors duration-300">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 GIRIPRASANTH. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+          mobileMenu.classList.toggle('show');
+          document.body.style.overflow = mobileMenu.classList.contains('show') ? 'hidden' : '';
+        });
+
+        // Close menu when clicking links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.remove('show');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+
+     
+
+      // Enhanced scroll animation trigger with Intersection Observer
+      function initScrollAnimations() {
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animated');
+              // For elements with delay styles
+              const delay = entry.target.style.animationDelay;
+              if (delay) {
+                setTimeout(() => {
+                  entry.target.classList.add('animated');
+                }, parseFloat(delay) * 1000);
+              }
+            }
+          });
+        }, observerOptions);
+
+        // Observe all animate-on-scroll elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
+
+        // Immediately animate elements in view on page load
+        checkElementsInView();
+      }
+
+      // Check if elements are already in view on page load
+      function checkElementsInView() {
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        const windowHeight = window.innerHeight;
+        elements.forEach(element => {
+          const elementPosition = element.getBoundingClientRect().top;
+          if (elementPosition < windowHeight * 0.8) {
+            element.classList.add('animated');
+          }
+        });
+      }
+
+      // Initialize animations when DOM is loaded
+      initScrollAnimations();
+
+      // Trigger animations for hero section immediately
+      const heroElements = document.querySelectorAll('.hero-title, .hero-subtitle, .hero-cta');
+      heroElements.forEach(el => {
+        el.classList.add('animate__animated');
+      });
+
+      // Form submission handling
+      const contactForm = document.querySelector('form');
+      const formSuccess = document.querySelector('.form-success');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // Simulate form submission (replace with actual AJAX call)
+          setTimeout(() => {
+            contactForm.reset();
+            formSuccess.classList.remove('hidden');
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+              formSuccess.classList.add('hidden');
+            }, 5000);
+          }, 1000);
+        });
+      }
+
+      // Button ripple effect
+      document.querySelectorAll('.btn-animate').forEach(button => {
+        button.addEventListener('click', function(e) {
+          const x = e.clientX - e.target.getBoundingClientRect().left;
+          const y = e.clientY - e.target.getBoundingClientRect().top;
+          const ripple = document.createElement('span');
+          ripple.classList.add('ripple');
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          this.appendChild(ripple);
+          setTimeout(() => {
+            ripple.remove();
+          }, 1000);
+        });
+      });
+
+      // Add gradient text class to elements
+      document.querySelectorAll('.gradient-text').forEach(element => {
+        element.classList.add('bg-clip-text', 'text-transparent', 'bg-gradient-to-r', 'from-yellow-400', 'via-red-500', 'to-pink-500');
+      });
+
+      // Add scroll event listener for nav background
+      window.addEventListener('scroll', function() {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+
+      // --- New Scroll-Spy for Active Nav Links ---
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observerConfig = {
+        root: null, // viewport
+        rootMargin: '-50% 0px -50% 0px', // When section center crosses viewport center
+        threshold: 0 // No threshold needed, as rootMargin defines active area
+      };
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const currentSectionId = entry.target.id;
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href').substring(1) === currentSectionId) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, observerConfig);
+
+      sections.forEach(section => {
+        sectionObserver.observe(section);
+      });
+
+      // Handle initial active link on page load
+      const currentHash = window.location.hash;
+      if (currentHash) {
+          navLinks.forEach(link => {
+              if (link.getAttribute('href') === currentHash) {
+                  link.classList.add('active');
+              } else {
+                  link.classList.remove('active');
+              }
+          });
+      } else {
+          // If no hash, default to 'Homepage' as active
+          document.querySelector('a[href="#one"]').classList.add('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Contact Form -->
+    <div class="contact-form md:w-1/2 p-6 rounded-lg shadow-lg gradient-border">
+      <form id="contactForm" action="https://formspree.io/f/mgvpvwvj" method="POST">
+        <div class="mb-4">
+          <label for="name" class="block text-white text-lg mb-2">Your Name</label>
+          <input type="text" id="name" name="name" required class="w-full p-3 rounded text-black border border-gray-300 focus:outline-none">
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="block text-white text-lg mb-2">Your Email</label>
+          <input type="email" id="email" name="_replyto" required class="w-full p-3 rounded text-black border border-gray-300 focus:outline-none">
+        </div>
+
+        <div class="mb-4">
+          <label for="message" class="block text-white text-lg mb-2">Message</label>
+          <textarea id="message" name="message" rows="5" required class="w-full p-3 rounded text-black border border-gray-300 focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-white text-purple-800 font-semibold py-3 rounded-lg hover:bg-red-600 hover:text-white transition">Send Message</button>
+
+        <p id="form-status" class="mt-4 text-center text-lg font-semibold"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        status.textContent = "✅ Message sent successfully!";
+        status.style.color = "limegreen";
+        form.reset();
+      } else {
+        status.textContent = "❌ Oops! Something went wrong.";
+        status.style.color = "red";
+      }
+    } catch (error) {
+      status.textContent = "❌ Network error, please try again.";
+      status.style.color = "red";
+    }
+  });
+</script>
+
+
+

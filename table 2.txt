@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration and Table</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("back.jpg") no-repeat center center fixed;
+      background-size: cover;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: white;
+      background-color: rgba(0, 64, 133, 0.8);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      font-size: 30px;
+      margin-top: 0;
+    }
+
+    #formSection {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 600px;
+      background: rgba(255,255,255,1);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: none;
+    }
+
+    #tableSection {
+      max-width: 1200px;
+      margin: auto;
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    }
+
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+      transition: all 0.2s ease-in-out;
+    }
+
+    #addButton {
+      background-color: #28a745;
+      color: white;
+      float: right;
+      margin-bottom: 10px;
+      padding: 10px 20px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    #submitBtn {
+      background-color: #007bff;
+      color: white;
+      flex: 1;
+    }
+
+    #clearBtn {
+      background-color: #6c757d;
+      color: white;
+      flex: 1;
+    }
+
+    #closeBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      table-layout: fixed;
+    }
+    .table-container {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+       min-width: 600px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    th:nth-child(1) { background-color: #004085; color: white; width: 60px; }
+    th:nth-child(2) { background-color: #0056b3; color: white; width: 150px; }
+    th:nth-child(3) { background-color: #0069d9; color: white; width: 250px; }
+    th:nth-child(4) { background-color: #007bff; color: white; width: 150px; }
+    th:nth-child(5) { background-color: #3399ff; color: white; width: 180px; }
+    th:nth-child(6) { background-color: #004085; color: white; width: 160px; }
+
+    thead th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    thead th:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    .editBtn {
+      background-color: #ffc107;
+      margin-right: 5px;
+      color: #000;
+      padding: 6px 12px;
+    }
+
+    .deleteBtn {
+      background-color: #dc3545;
+      color: white;
+      padding: 6px 12px;
+    }
+    .editBtn, .deleteBtn {
+      font-size: 14px;
+      padding: 5px 10px;
+     white-space: nowrap;
+    }
+
+    #errorMessage {
+      color: red;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 4px;
+      background-color: rgba(255, 0, 0, 0.1);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>List</h2>
+
+  <div id="overlay"></div>
+  
+  <div id="formSection">
+    <button id="closeBtn" onclick="hideForm()">×</button>
+    <h3>Register</h3>
+    <form id="registerForm">
+      <label>Name:</label>
+      <input type="text" id="name" required />
+
+      <label>Email:</label>
+      <input type="email" id="email" required />
+
+      <label>DOB (must be 18+):</label>
+      <input type="date" id="dob" required />
+
+      <label>Phone No:</label>
+      <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="10 digit number" required />
+
+      <div id="errorMessage"></div>
+      <div class="form-buttons">
+        <button type="submit" id="submitBtn">Submit</button>
+        <button type="button" id="clearBtn">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="tableSection">
+    <button id="addButton" onclick="showForm()">+ Add</button>
+    <h3>Registered Users</h3>
+    <div class="table-container">
+        <table id="dataTable">
+         <thead>
+            <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>DOB</th>
+            <th>Phone</th>
+            <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+     </table>
+    </div>
+  </div>
+
+      <!-- Convert to Excel Button -->
+    <button onclick="downloadExcel()" style="margin-top: 15px; background-color: #17a2b8; color: white; padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer;">
+      ⬇️ Convert to Excel
+    </button>
+  </div>
+
+  <script>
+    const formSection = document.getElementById('formSection');
+    const overlay = document.getElementById('overlay');
+    const tableBody = document.querySelector('#dataTable tbody');
+    const form = document.getElementById('registerForm');
+    const clearBtn = document.getElementById('clearBtn');
+    let data = JSON.parse(localStorage.getItem('userData')) || [];
+    let editIndex = null;
+
+    // Set max date for DOB (18 years ago from today)
+    document.addEventListener('DOMContentLoaded', function() {
+      const dobField = document.getElementById('dob');
+      const today = new Date();
+      const maxDate = new Date();
+      maxDate.setFullYear(today.getFullYear() - 18);
+      
+      // Format as YYYY-MM-DD for the date input
+      const maxDateString = maxDate.toISOString().split('T')[0];
+      dobField.setAttribute('max', maxDateString);
+    });
+
+    function showForm() {
+      formSection.style.display = 'block';
+      overlay.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      if (editIndex === null) {
+        form.reset();
+        document.getElementById('submitBtn').textContent = "Submit"; 
+      }
+    }
+
+    function hideForm() {
+      formSection.style.display = 'none';
+      overlay.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      editIndex = null;
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      data.forEach((item, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${item.name}</td>
+          <td>${item.email}</td>
+          <td>${item.dob}</td>
+          <td>${item.phone}</td>
+          <td>
+            <button class="editBtn" onclick="editRow(${index})">Edit</button>
+            <button class="deleteBtn" onclick="confirmDelete(${index})">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function confirmDelete(index) {
+      const confirmBox = document.createElement("div");
+      confirmBox.style.position = "fixed";
+      confirmBox.style.top = "0";
+      confirmBox.style.left = "0";
+      confirmBox.style.width = "100%";
+      confirmBox.style.height = "100%";
+      confirmBox.style.background = "rgba(0,0,0,0.5)";
+      confirmBox.style.display = "flex";
+      confirmBox.style.justifyContent = "center";
+      confirmBox.style.alignItems = "center";
+      confirmBox.style.zIndex = "1001";
+      confirmBox.innerHTML = `
+        <div style="background:white; padding:20px; border-radius:10px; text-align:center;">
+          <p>Are you sure you want to delete?</p>
+          <button onclick="deleteRow(${index}); this.parentElement.parentElement.remove();" style="background:#dc3545; color:white; margin-right:10px;">Yes</button>
+          <button onclick="this.parentElement.parentElement.remove();" style="background:#6c757d; color:white;">No</button>
+        </div>
+      `;
+      document.body.appendChild(confirmBox);
+    }
+
+       function deleteRow(index) {
+      const item = data[index];
+      const emailToDelete = item.email;
+      data.splice(index, 1);
+      localStorage.setItem('userData', JSON.stringify(data));
+      renderTable();
+      deleteFromGoogleSheet(emailToDelete);
+    }
+
+    async function deleteFromGoogleSheet(email) {
+      try {
+        const response = await fetch("https://script.google.com/macros/s/AKfycbyTKzTq0PYAAaEUWHsYaGxYRfYuwt9QbV9CnlQgndNw7SzPe8oA7V9atveXdL0gTBpB/exec", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `action=delete&email=${encodeURIComponent(email)}`
+        });
+        const result = await response.json();
+        if (result.status === "success") {
+          console.log("Deleted successfully");
+        } else {
+          console.error("Delete failed:", result.message);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    }
+
+    function editRow(index) {
+      editIndex = index;
+      const item = data[index];
+      document.getElementById('name').value = item.name;
+      document.getElementById('email').value = item.email;
+      const dobParts = item.dob.split('-');
+      const formattedDob = `${dobParts[2]}-${dobParts[0]}-${dobParts[1]}`;
+      document.getElementById('dob').value = formattedDob;
+      document.getElementById('phone').value = item.phone;
+      document.getElementById('submitBtn').textContent = "Update";
+      showForm();
+    }
+
+    function isValidDate(dateString) {
+      if (!dateString) return false;
+      const birthDate = new Date(dateString);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      return age >= 18;
+    }
+
+    function showError(message) {
+      const errorMessage = document.getElementById('errorMessage');
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+    }
+
+    clearBtn.addEventListener('click', function () {
+      form.reset();
+      document.getElementById('errorMessage').style.display = 'none';
+      ['name', 'email', 'phone', 'dob'].forEach(id => {
+        document.getElementById(id).style.border = "";
+      });
+      if (editIndex !== null) {
+        editIndex = null;
+        document.getElementById('submitBtn').textContent = "Submit";
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameField = document.getElementById('name');
+      const emailField = document.getElementById('email');
+      const phoneField = document.getElementById('phone');
+      const dobField = document.getElementById('dob');
+      const name = nameField.value.trim();
+      const email = emailField.value.trim();
+      const dob = dobField.value;
+      const phone = phoneField.value.trim();
+
+      [nameField, emailField, phoneField, dobField].forEach(f => f.style.border = "");
+      document.getElementById('errorMessage').style.display = 'none';
+
+      if (name.length < 3) {
+        nameField.style.border = "2px solid red";
+        nameField.focus();
+        showError("Name must be at least 3 characters long");
+        return;
+      }
+
+      if (editIndex === null) {
+        if (data.some(item => item.name.toLowerCase() === name.toLowerCase())) {
+          nameField.style.border = "2px solid red";
+          showError("Name already exists!");
+          return;
+        }
+        if (data.some(item => item.email.toLowerCase() === email.toLowerCase())) {
+          emailField.style.border = "2px solid red";
+          showError("Email already exists!");
+          return;
+        }
+        if (data.some(item => item.phone === phone)) {
+          phoneField.style.border = "2px solid red";
+          showError("Phone number already exists!");
+          return;
+        }
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailField.style.border = "2px solid red";
+        showError("Invalid email address");
+        return;
+      }
+
+      if (!isValidDate(dob)) {
+        dobField.style.border = "2px solid red";
+        showError("Must be at least 18 years old");
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        phoneField.style.border = "2px solid red";
+        showError("Enter a valid 10-digit phone number");
+        return;
+      }
+
+      const dobDate = new Date(dob);
+      const formattedDob = `${String(dobDate.getMonth() + 1).padStart(2, '0')}-${String(dobDate.getDate()).padStart(2, '0')}-${dobDate.getFullYear()}`;
+
+      const newData = { name, email, dob: formattedDob, phone };
+
+      if (editIndex !== null) {
+        data[editIndex] = newData;
+        editIndex = null;
+      } else {
+        data.push(newData);
+      }
+
+      localStorage.setItem('userData', JSON.stringify(data));
+      renderTable();
+      form.reset();
+      hideForm();
+      document.getElementById('submitBtn').textContent = "Submit";
+      sendToGoogleSheet(name, email, formattedDob, phone);
+    });
+
+    function sendToGoogleSheet(name, email, dob, phone) {
+      fetch("https://script.google.com/macros/s/AKfycbytF_kSFYJkkXFbeseOskrNxOd-yDOVmjPojmGnZO1uNsaE6ovbNyw7xTaDdiRRlVDC/exec", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ name, email, dob, phone })
+      })
+        .then(res => res.text())
+        .then(response => {
+          console.log("Google Sheet response:", response);
+          alert("✅ Data submitted to Google Sheet!");
+        })
+        .catch(err => {
+          console.error("Error sending to Google Sheet:", err);
+          alert("❌ Failed to send data to Google Sheet.");
+        });
+    }
+
+ function downloadExcel() {
+    if (!data || data.length === 0) {
+      alert("❗ No data available to download.");
+      return;
+    }
+
+    // Prepare headers and rows
+    const headers = ["Name", "Email", "DOB", "Phone"];
+    const rows = data.map(item => [item.name, item.email, item.dob, item.phone]);
+
+    // Combine headers + data
+    const sheetData = [headers, ...rows];
+
+    // Create worksheet and workbook
+    const worksheet = XLSX.utils.aoa_to_sheet(sheetData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Registered Users");
+
+    // Trigger download
+    XLSX.writeFile(workbook, "User_Records.xlsx");
+  }
+
+
+    overlay.addEventListener('click', hideForm);
+    renderTable();
+  </script>
+</body>
+</html>

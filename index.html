@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIRIPRASANTH</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+/* === GLOBAL RESET & BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f8f9fa;
+  color: #222;
+  overflow-x: hidden;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* === NAVBAR === */
+nav {
+  background-color: rgba(20, 20, 40, 0.95);
+
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffcc00;
+}
+
+nav .font-bold {
+  margin-right: 30px; /* adjust as you like */
+}
+
+
+
+
+/* Mobile menu styles */
+#mobile-menu {
+  transition: all 0.3s ease-in-out;
+  size: 50cap;
+}
+
+
+/* === MOBILE MENU === */
+#mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: rgba(17, 24, 39, 0.98);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  text-align: center;
+}
+
+#mobile-menu.show {
+  display: block;
+}
+
+#mobile-menu a {
+  display: block;
+  padding: 8px 16px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+#mobile-menu a:hover {
+  background-color: rgba(255, 204, 0, 0.1);
+}
+
+/* === SPACING FIX === */
+#one {
+  padding-top: 80px; /* Space for fixed navbar */
+}
+
+/* === HERO SECTION === */
+#one {
+  height: 100vh;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)),
+              url('ai ml2.avif') center/cover no-repeat;
+  display: flex;
+  justify-content: center;   /* Centers vertically */
+  align-items: center;       /* Centers horizontally */
+  flex-direction: column;
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+  position: relative;
+}
+
+/* --- Hero Text Styling --- */
+#one h1:nth-of-type(1) {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#one h1:nth-of-type(2) {
+  font-size: 3.5rem;
+  color: #ffcc00;
+  font-weight: 700;
+}
+
+#one h1:nth-of-type(3) {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+/* --- Center Buttons --- */
+#one .flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* --- Button Styling --- */
+.cta {
+  padding: 12px 25px;
+  border: 2px solid #ffcc00;
+  background: transparent;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  background-color: #ffcc00;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  #one h1:nth-of-type(2) {
+    font-size: 2.4rem;
+  }
+
+  #one h1:nth-of-type(3) {
+    font-size: 1.2rem;
+  }
+
+  #one .flex {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+#one {
+  padding-top: 80px; /* Adjusts for fixed navbar height */
+}
+
+
+
+/* === ABOUT SECTION === */
+#About {
+  background: linear-gradient(90deg, white, white);
+  color: black;
+  padding: 80px 20px;
+}
+
+#About .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+#About img {
+  width: 280px;
+  border-radius: 15px;
+  border: 4px solid #ffcc00;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+#About h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #ffcc00;
+}
+
+#About h2 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+#About p {
+  line-height: 1.6;
+  font-size: 1.1rem;
+  color: black;
+  max-width: 600px;
+  align-content: center;
+}
+
+#Experience {
+  background: #fafafa;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+#Experience h1 {
+  font-size: 2.8rem;
+  color: #5b2a86;
+  margin-bottom: 15px;
+}
+
+#Experience p {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.Experience-bottom {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.Experience-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  width: 320px;
+  padding: 25px;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  position: relative;
+  z-index: 1;
+  color: #000;
+}
+
+/* --- Glow + Color Change on Hover --- */
+.Experience-item:hover {
+  background: rgba(114, 238, 203, 0.95);
+  color: #fff;
+  transform: translateY(-8px);
+  border-color: #ffcc00;
+  box-shadow: 0 0 25px rgba(91, 42, 134, 0.4),
+              0 0 50px rgba(91, 42, 134, 0.2);
+  animation: glowPulseExp 2s ease-in-out infinite alternate;
+}
+
+/* Glow pulse animation */
+@keyframes glowPulseExp {
+  0% {
+    box-shadow: 0 0 15px rgba(91, 42, 134, 0.4),
+                0 0 30px rgba(91, 42, 134, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.7),
+                0 0 60px rgba(255, 204, 0, 0.3);
+  }
+}
+
+/* --- Smooth Text Transition --- */
+.Experience-item h2,
+.Experience-item p {
+  transition: color 0.3s ease;
+}
+
+/* --- Text color change on hover --- */
+.Experience-item:hover h2,
+.Experience-item:hover p {
+  color: #ffffff;
+}
+
+/* Icon styling */
+.Experience-item .icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px;
+}
+
+.Experience-item h2 {
+  font-size: 1.4rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+
+/* === PROJECTS SECTION === */
+#Projects {
+  background: linear-gradient(90deg, white, white);
+  color: #000;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#Projects h1 {
+  font-size: 2.8rem;
+  color: #ffcc00;
+  margin-bottom: 40px;
+}
+
+.Projects-bottom {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.Projects-bottom .Experience-item {
+  background: rgb(243, 243, 243);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 25px;
+  color: #000;
+  width: 320px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Glow + Color Change on Hover --- */
+.Projects-bottom .Experience-item:hover {
+  background: rgba(114, 238, 203, 0.95);
+  color: #fff;
+  transform: translateY(-8px);
+  border-color: #ffcc00;
+  box-shadow: 0 0 25px rgba(91, 42, 134, 0.4),
+              0 0 50px rgba(91, 42, 134, 0.2);
+  animation: glowPulseProject 2s ease-in-out infinite alternate;
+}
+
+/* Glow pulse animation */
+@keyframes glowPulseProject {
+  0% {
+    box-shadow: 0 0 15px rgba(91, 42, 134, 0.4),
+                0 0 30px rgba(91, 42, 134, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.7),
+                0 0 60px rgba(255, 204, 0, 0.3);
+  }
+}
+
+.Projects-bottom .Experience-item h2,
+.Projects-bottom .Experience-item p {
+  transition: color 0.3s ease;
+}
+
+/* --- Text Color Change on Hover --- */
+.Projects-bottom .Experience-item:hover h2,
+.Projects-bottom .Experience-item:hover p {
+  color: #ffffff;
+}
+
+#Projects p {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+
+
+/* === CONTACT SECTION === */
+#Contact {
+  background: linear-gradient(135deg, white, white);
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#Contact h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+#Contact p {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+  color: #ffcc00(0, 0, 0);
+  line-height: 1.6;
+}
+
+#Contact .max-w-2xl {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact-form {
+  background: rgba(155, 228, 147, 0.737);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 40px 30px;
+  box-shadow: 0 8px 25px rgba(120, 240, 112, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.contact-form label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: black;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  background: white;
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 10px #ffcc00;
+  transform: scale(1.02);
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ffcc00, #ff7f50);
+  border: none;
+  border-radius: 8px;
+  color: #1b1047;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(90deg, #ff7f50, #ffcc00);
+  color: black;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+}
+
+/* === FOOTER === */
+#footer {
+  background: #04353f;
+  color: #fff;
+  padding: 60px 20px 0;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.footer-left p {
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.footer-socials a img {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.footer-socials a img:hover {
+  transform: scale(1.2);
+}
+
+.footer-center h3,
+.footer-right h3 {
+  font-size: 1.2rem;
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.footer-bottom {
+  background: #ffb23f;
+  padding: 12px 0;
+  margin-top: 40px;
+  color: #000;
+  font-weight: 500;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #About .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .Experience-bottom,
+  .Projects-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .Experience-item,
+  .Projects-bottom .Experience-item {
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    padding: 10px;
+    top: 0;
+    position: static;
+  }
+
+  .nav-link {
+    margin: 10px 0;
+  }
+
+  #one h1:nth-of-type(2) {
+    font-size: 2.5rem;
+  }
+
+  #About h1, #Experience h1, #Projects h1, #Contact h1 {
+    font-size: 2rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <section id="one" style="margin-bottom: 0;">
+   <nav class="fixed top-0 left-0 w-full bg-gray-900 text-white shadow-md z-50">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px--1 py--1">
+
+
+    <!-- LOGO -->
+    <div class="text-2xl font-bold mr-10">MY PROFILE</div>
+
+
+    <!-- HAMBURGER ICON (VISIBLE ON MOBILE) -->
+    <button id="menu-toggle" class="md:hidden focus:outline-none">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex space-x-6 text-lg">
+      <a href="#one" class="nav-link hover:text-yellow-400">Homepage</a>
+      <a href="#About" class="nav-link hover:text-yellow-400">About</a>
+      <a href="#Experience" class="nav-link hover:text-yellow-400">Experience</a>
+      <a href="#Projects" class="nav-link hover:text-yellow-400">Projects</a>
+      <a href="#Contact" class="nav-link hover:text-yellow-400">Contact</a>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="hidden flex-col bg-gray-800 text-center space-y-2 py-4 md:hidden">
+    <a href="#one" class="block py-2 nav-link">Homepage</a>
+    <a href="#About" class="block py-2 nav-link">About</a>
+    <a href="#Experience" class="block py-2 nav-link">Experience</a>
+    <a href="#Projects" class="block py-2 nav-link">Projects</a>
+    <a href="#Contact" class="block py-2 nav-link">Contact</a>
+  </div>
+</nav>
+
+
+
+    <div class="container">
+      <div>
+        <h1 class="hero-title animate__animated animate__fadeInDown animate__delay-1s">Hello, This is</h1>
+        <h1 class="hero-title animate__animated animate__fadeInDown animate__delay-1s">GIRIPRASANTH S</h1>
+        <h1 class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">AI In Machine Learning</h1>
+        <div class="flex mt-8">
+          <a href="#Contact" class="cta hero-cta animate__animated animate__fadeIn animate__delay-2s btn-animate hover-grow">Hire Me</a>
+          <a href="Giriprasanth S--Resume.pdf" class="cta hero-cta animate__animated animate__fadeIn animate__delay-2s btn-animate hover-grow ml-4" download>Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="pt-0">
+  
+    <section id="Experience" class="py-12 md:py-24 bg-purple-400 text-center w-full overflow-hidden">
+
+      <div class="Experience container mx-auto px-4">
+        <div class="experience-top text-center mb-12">
+          <h1 class="Experience-title text-4xl font-bold mb-6 animate-on-scroll border-b-4 border-yellow-400 inline-block pb-2">
+  <span class="gradient-text">Experience</span>
+</h1>
+
+          <p class="text-lg text-gray-700 max-w-3xl mx-auto animate-on-scroll">Hands-on experience with Python, Pandas, NumPy, and Scikit-learn. Performed data cleaning, visualization, and built ML models for real-world problems. Analyzed datasets using SQL and created insightful reports using Matplotlib and Seaborn.</p>
+        </div>
+        <div class="Experience-bottom">
+          <div class="Experience-item animate-on-scroll hover-float">
+            <div class="icon">
+              <img src="ai.jpg" alt="Machine Learning" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Machine Learning</h2>
+              <p class="text-white">Built ML models using Scikit-learn for classification, regression, and clustering tasks. Worked on real-world datasets involving data preprocessing, model training, and evaluation. Familiar with algorithms like Linear Regression, Decision Tree, KNN.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.2s;">
+            <div class="icon">
+              <img src="download.jpeg" alt="Data Science" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Data Science</h2>
+              <p class="text-white">Gained hands-on experience in data cleaning, analysis, and visualization using Python libraries like Pandas, NumPy, Matplotlib, and Seaborn. Built and evaluated ML models for classification and prediction.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.4s;">
+            <div class="icon">
+              <img src="data analysis.jpg" alt="Data Analysis" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Data Analysis</h2>
+              <p class="text-white">Experienced in analyzing and interpreting complex datasets using Python and Excel. Performed data cleaning, preprocessing, and visualization to uncover insights and trends using Pandas, NumPy, and Matplotlib.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="Projects" class="py-0">
+      <div class="Project container mx-auto px-4">
+        <div class="projects-top text-center mb-12">
+          <h1 class="Experience-title text-4xl font-bold mb-8 animate-on-scroll border-b-4 border-yellow-400 inline-block pb-2">
+  <span class="gradient-text">PROJECTS</span>
+</h1>
+
+        </div>
+
+        <div class="Projects-bottom">
+          <div class="Experience-item animate-on-scroll hover-float">
+            <div class="icon">
+              <img src="crop.jpeg" alt="Crop Detection" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Crop & Weed Detection</h2>
+              <p >Developed a Crop and Weed Detection system using YOLOv10b (89.5%) and CNN (97.11%). Compared effectiveness of both models with advanced image processing and deep learning.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.2s;">
+            <div class="icon">
+              <img src="download 4.jpg" alt="Smart Restaurant" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Smart Restaurant ML</h2>
+              <p >Designed ML models for restaurant rating prediction, cuisine classification & personalized recommendations using Python, Pandas, and Scikit-learn on real-world data.</p>
+            </div>
+          </div>
+
+          <div class="Experience-item animate-on-scroll hover-float" style="animation-delay: 0.4s;">
+            <div class="icon">
+              <img src="download 3.jpg" alt="Restaurant Data" class="rounded-full border-4 border-white shadow-lg" />
+            </div>
+            <div class="text-box">
+              <h2 class="text-2xl font-bold text-gray-800 mb-3">Restaurant Analysis</h2>
+              <p>Cleaned, analyzed and modeled restaurant data. Built regression models to predict ratings and extracted trends in cuisine & delivery to provide business insights.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="About" class="py-16 bg-gradient-to-r from-purple-800 to-indigo-900 text-white text-center">
+  <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-center">
+    
+    <!-- Centered Image -->
+    <div class="col-left md:w-1/3 mb-8 md:mb-0 animate-on-scroll flex justify-center">
+      <div class="About-img relative">
+        <img src="giri.png" alt="giri" class="rounded-lg shadow-2xl border-4 border-white hover-grow mx-auto" />
+        <div class="absolute -inset-4 border-2 border-yellow-400 rounded-lg z-0 animate-pulse"></div>
+      </div>
+    </div>
+
+    <!-- Centered Text with Padding -->
+    <div class="col-right md:w-2/3 md:pl-12 animate-on-scroll text-center px-6" style="animation-delay: 0.2s;">
+      <h1 class="section-title text-4xl font-bold mb-6"><span class="border-b-4 border-yellow-400 pb-2">About Me</span></h1>
+      <h2 class="text-2xl font-semibold mb-4 pt-4 pb-2">AI In Machine Learning</h2>
+      <p class="mx-auto px-4 py-2 leading-relaxed">
+        Passionate and detail-oriented AI Developer and Data Science enthusiast, currently pursuing a Bachelor of Engineering in Computer Science and Engineering.
+        I have explored the intersection of code, data, and intelligence through hands-on experience in machine learning, image processing, and data analytics.
+        Proficient in Python, Java, and C, with a strong foundation in algorithm development and software engineering principles.
+        I bring practical experience from internships and self-driven projects, along with excellent problem-solving skills and a strong ability to work effectively in team environments.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+      <!-- Contact Section -->
+  <section id="Contact">
+    <h1 class="text-4xl font-bold mb-6 border-b-4 border-yellow-400 inline-block pb-2">
+  Contact Me
+</h1>
+
+    <p>Have a question, collaboration idea, or opportunity? Send me a message below!</p>
+    <div class="max-w-2xl mx-auto">
+      <div class="contact-form md:w-full p-6 rounded-lg shadow-lg gradient-border">
+        <form id="contactForm" action="https://formspree.io/f/mgvpvwvj" method="POST">
+          <div class="mb-4">
+            <label for="name" class="block text-white text-lg mb-2">Your Name</label>
+            <input type="text" id="name" name="name" required class="w-full p-3 rounded text-black border border-gray-300 focus:outline-none">
+          </div>
+          <div class="mb-4">
+            <label for="email" class="block text-white text-lg mb-2">Your Email</label>
+            <input type="email" id="email" name="_replyto" required class="w-full p-3 rounded text-black border border-gray-300 focus:outline-none">
+          </div>
+          <div class="mb-4">
+            <label for="message" class="block text-white text-lg mb-2">Message</label>
+            <textarea id="message" name="message" rows="5" required class="w-full p-3 rounded text-black border border-gray-300 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-white text-purple-800 font-semibold py-3 rounded-lg hover:bg-red-600 hover:text-white transition">Send Message</button>
+          <p id="form-status" class="mt-4 text-center text-lg font-semibold"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer" class="bg-gray-800 text-white pt-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between gap-8 mb-8">
+        <div class="footer-left md:w-1/3">
+          <h2 class="footer-logo text-2xl font-bold mb-4">GIRIPRASANTH</h2>
+          <p class="mb-4">Empowering through intelligent data-driven solutions in AI and Machine Learning.</p>
+          <div class="footer-socials flex gap-4">
+            <a href="https://www.facebook.com/" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="facebook.png" alt="Facebook" class="w-8 h-8"></a>
+            <a href="https://www.linkedin.com/in/giriprasanthS/" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="linkedin.png" alt="LinkedIn" class="w-8 h-8"></a>
+            <a href="" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="instagram-logo.png" alt="Instagram" class="w-8 h-8"></a>
+            <a href="https://github.com/Giriprasanth08" target="_blank" class="hover:opacity-75 transition-opacity duration-300"><img src="github-logo.png" alt="GitHub" class="w-8 h-8"></a>
+          </div>
+        </div>
+
+        <div class="footer-center md:w-1/3">
+          <h3 class="text-xl font-bold mb-4">Site Map</h3>
+          <ul>
+            <li class="mb-2"><a href="#one" class="hover:text-yellow-400 transition-colors duration-300">Homepage</a></li>
+            <li class="mb-2"><a href="#About" class="hover:text-yellow-400 transition-colors duration-300">About</a></li>
+            <li class="mb-2"><a href="#Projects" class="hover:text-yellow-400 transition-colors duration-300">Projects</a></li>
+            <li class="mb-2"><a href="#Contact" class="hover:text-yellow-400 transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-right md:w-1/3">
+          <h3 class="text-xl font-bold mb-4">Legal</h3>
+          <ul>
+            <li class="mb-2"><a href="#" class="hover:text-yellow-400 transition-colors duration-300">Privacy Policy</a></li>
+            <li class="mb-2"><a href="#" class="hover:text-yellow-400 transition-colors duration-300">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 GIRIPRASANTH. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+          mobileMenu.classList.toggle('show');
+          document.body.style.overflow = mobileMenu.classList.contains('show') ? 'hidden' : '';
+        });
+
+        // Close menu when clicking links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.remove('show');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+
+     
+
+      // Enhanced scroll animation trigger with Intersection Observer
+      function initScrollAnimations() {
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animated');
+              // For elements with delay styles
+              const delay = entry.target.style.animationDelay;
+              if (delay) {
+                setTimeout(() => {
+                  entry.target.classList.add('animated');
+                }, parseFloat(delay) * 1000);
+              }
+            }
+          });
+        }, observerOptions);
+
+        // Observe all animate-on-scroll elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
+
+        // Immediately animate elements in view on page load
+        checkElementsInView();
+      }
+
+      // Check if elements are already in view on page load
+      function checkElementsInView() {
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        const windowHeight = window.innerHeight;
+        elements.forEach(element => {
+          const elementPosition = element.getBoundingClientRect().top;
+          if (elementPosition < windowHeight * 0.8) {
+            element.classList.add('animated');
+          }
+        });
+      }
+
+      // Initialize animations when DOM is loaded
+      initScrollAnimations();
+
+      // Trigger animations for hero section immediately
+      const heroElements = document.querySelectorAll('.hero-title, .hero-subtitle, .hero-cta');
+      heroElements.forEach(el => {
+        el.classList.add('animate__animated');
+      });
+
+      // Form submission handling
+      const contactForm = document.querySelector('form');
+      const formSuccess = document.querySelector('.form-success');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // Simulate form submission (replace with actual AJAX call)
+          setTimeout(() => {
+            contactForm.reset();
+            formSuccess.classList.remove('hidden');
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+              formSuccess.classList.add('hidden');
+            }, 5000);
+          }, 1000);
+        });
+      }
+
+      // Button ripple effect
+      document.querySelectorAll('.btn-animate').forEach(button => {
+        button.addEventListener('click', function(e) {
+          const x = e.clientX - e.target.getBoundingClientRect().left;
+          const y = e.clientY - e.target.getBoundingClientRect().top;
+          const ripple = document.createElement('span');
+          ripple.classList.add('ripple');
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          this.appendChild(ripple);
+          setTimeout(() => {
+            ripple.remove();
+          }, 1000);
+        });
+      });
+
+      // Add gradient text class to elements
+      document.querySelectorAll('.gradient-text').forEach(element => {
+        element.classList.add('bg-clip-text', 'text-transparent', 'bg-gradient-to-r', 'from-yellow-400', 'via-red-500', 'to-pink-500');
+      });
+
+      // Add scroll event listener for nav background
+      window.addEventListener('scroll', function() {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+
+      // --- New Scroll-Spy for Active Nav Links ---
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observerConfig = {
+        root: null, // viewport
+        rootMargin: '-50% 0px -50% 0px', // When section center crosses viewport center
+        threshold: 0 // No threshold needed, as rootMargin defines active area
+      };
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const currentSectionId = entry.target.id;
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href').substring(1) === currentSectionId) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, observerConfig);
+
+      sections.forEach(section => {
+        sectionObserver.observe(section);
+      });
+
+      // Handle initial active link on page load
+      const currentHash = window.location.hash;
+      if (currentHash) {
+          navLinks.forEach(link => {
+              if (link.getAttribute('href') === currentHash) {
+                  link.classList.add('active');
+              } else {
+                  link.classList.remove('active');
+              }
+          });
+      } else {
+          // If no hash, default to 'Homepage' as active
+          document.querySelector('a[href="#one"]').classList.add('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
+
